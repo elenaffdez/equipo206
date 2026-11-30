@@ -12,5 +12,12 @@ int main() {
     
     std::cout<<"Fecha: " << r1.GetFecha() <<" || " << "Hora de inicio: " << r1.GetHoraInicio() << " || " << "Duracion: " << r1.GetDuracion() <<std::endl;
 
+    if(r1.GetEstado() == EstadoReserva::Pendiente){
+        std::cout <<"Estado correcto: Pendiente"<<std::endl;
+    }
+    else{
+        std::cout <<"Error" <<std::endl;
+    }
+
     return 0;
 }
