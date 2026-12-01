@@ -11,7 +11,7 @@ Reserva::Reserva(std::string idReserva,
     estado_ = EstadoReserva::Pendiente;
 }
 
-//Geters
+    //Geters
 
 std::string Reserva::GetIdReserva() const{
     return idReserva_;
@@ -31,4 +31,14 @@ int Reserva::GetDuracion() const{
 
 EstadoReserva Reserva::GetEstado() const{
     return estado_;
+}
+
+void Reserva::Cancelar(){
+    estado_ = EstadoReserva::Cancelada;
+}
+
+void Reserva::Confirmar(){
+    if(estado_ == EstadoReserva::Pendiente){
+        estado_ = EstadoReserva::Confirmada;
+    }
 }

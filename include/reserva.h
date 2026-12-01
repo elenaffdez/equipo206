@@ -29,6 +29,8 @@ public:
     int GetHoraInicio() const;
     int GetDuracion() const;
     EstadoReserva GetEstado() const;
+    void Cancelar();
+    void Confirmar();
 };
 
 #endif
