@@ -22,8 +22,8 @@ Reserva::Reserva(std::string idReserva,
         throw std::invalid_argument("La hora de inicio no es válida.");
     }
 
-    //Duracion debe ser mayor a 0
-    if(duracion <= 0 || duracion > 1440){
+    //Duracion debe ser mayor a 0 y menor a 24h
+    if(duracion <= 0 || duracion >= 1440){
         throw std::invalid_argument("La duracion debe ser mayor a 0 y menor a 24h.");
     }
 

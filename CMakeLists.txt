@@ -12,3 +12,19 @@ target_include_directories(sg_cict PRIVATE include)
 #Ejecutable de la prueba de clase reserva
 add_executable(reserva_clase_test tests/reserva_clase_test.cc src/reserva.cc)
 target_include_directories(reserva_clase_test PRIVATE include)
+
+# GOOGLE TEST
+find_package(GTest REQUIRED)
+enable_testing()
+
+add_executable(reserva_gtest
+    tests/reserva_gtest.cc
+    src/reserva.cc
+)
+
+target_include_directories(reserva_gtest PRIVATE include)
+
+target_link_libraries(reserva_gtest PRIVATE GTest::gtest_main)
+
+include(GoogleTest)
+gtest_discover_tests(reserva_gtest)
