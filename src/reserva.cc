@@ -1,8 +1,31 @@
 #include "reserva.h"
+#include <stdexcept>
 
 Reserva::Reserva(std::string idReserva,
                  std::chrono::year_month_day fecha,
                  int horaInicio, int duracion){
+    
+    //Validaciones
+
+    //ID vacio
+    if(idReserva.empty()){
+        throw std::invalid_argument("El ID no puede estar vacio.");
+    }
+
+    //Fecha no existente
+    if(!fecha.ok()){
+       throw std::invalid_argument("La fecha no existe.");
+    }
+
+    //Hora Inicio entre 0(00:00) y 1439(23:59)
+    if( !((horaInicio >= 0) && (horaInicio <=1439)) ){
+        throw std::invalid_argument("La hora de inicio no es válida.");
+    }
+
+    //Duracion debe ser mayor a 0
+    if(duracion <= 0){
+        throw std::invalid_argument("La duracion debe ser mayor a 0.");
+    }
 
     idReserva_ = idReserva;
     fecha_ = fecha;
