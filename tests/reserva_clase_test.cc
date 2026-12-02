@@ -221,6 +221,39 @@ void ProbarDuracionLimite(){
     assert(creacion_exitosa_r1);
 }
 
+void ProbarCumpleHorario(){
+    std::chrono::year_month_day fecha{
+        std::chrono::year(2027),
+        std::chrono::month(12),
+        std::chrono::day(9)
+    };
+
+    //CASO 1 - ESPERADO: FALSE
+    Reserva r1("R001",fecha,479,1);
+    assert(r1.CumpleHorario(480, 1200) == false);
+
+    //CASO 2 - ESPERADO: TRUE
+    Reserva r2("R002",fecha,480,1);
+    assert(r2.CumpleHorario(480, 1200) == true);
+
+
+    //CASO 3 - ESPERADO: TRUE
+    Reserva r3("R003",fecha,600,90);
+    assert(r3.CumpleHorario(480, 1200) == true);
+
+    //CASO 4 - ESPERADO: TRUE
+    Reserva r4("R004",fecha,1199,1);
+    assert(r4.CumpleHorario(480, 1200) == true); 
+
+    //CASO 5 - ESPERADO: FALSE
+    Reserva r5("R005",fecha,1199,2);
+    assert(r5.CumpleHorario(480,1200) == false);
+
+    //CASO 6 - ESPERADO: FALSE
+    Reserva r6("R006",fecha,1200,1);
+    assert(r6.CumpleHorario(480, 1200) == false);
+
+}
 int main() {
 
     //Pruebas unitarias 
@@ -238,7 +271,7 @@ int main() {
     ProbarDuracionInvalida();
     ProbarHorasLimite();
     ProbarDuracionLimite();
-
+    ProbarCumpleHorario();
     std::cout<<"Todas las pruebas superadas."<<std::endl;
 
     return 0;

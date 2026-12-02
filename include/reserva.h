@@ -31,6 +31,7 @@ public:
     EstadoReserva GetEstado() const;
     void Cancelar();
     void Confirmar();
+    bool CumpleHorario(int apertura, int cierre) const;
 };
 
 #endif

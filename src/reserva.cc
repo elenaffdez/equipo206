@@ -23,8 +23,8 @@ Reserva::Reserva(std::string idReserva,
     }
 
     //Duracion debe ser mayor a 0
-    if(duracion <= 0){
-        throw std::invalid_argument("La duracion debe ser mayor a 0.");
+    if(duracion <= 0 || duracion > 1440){
+        throw std::invalid_argument("La duracion debe ser mayor a 0 y menor a 24h.");
     }
 
     idReserva_ = idReserva;
@@ -64,4 +64,14 @@ void Reserva::Confirmar(){
     if(estado_ == EstadoReserva::Pendiente){
         estado_ = EstadoReserva::Confirmada;
     }
+}
+
+bool Reserva::CumpleHorario(int apertura, int cierre) const{
+
+    if(GetHoraInicio() < apertura || GetHoraInicio() >= cierre){
+        return false;
+    }
+
+    int tiempoDisponible = cierre - horaInicio_;
+    return duracion_ <= tiempoDisponible;
 }
