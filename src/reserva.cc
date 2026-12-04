@@ -78,3 +78,22 @@ bool Reserva::CumpleHorario(int apertura, int cierre) const{
 
     return duracion_ <= cierre - horaInicio_;
 }
+
+int Reserva::GetHoraFin() const{
+    return horaInicio_ + duracion_;
+}
+
+bool Reserva::SeSolapaCon(const Reserva& otra) const{
+
+    auto inicio1 = std::chrono::sys_days(fecha_)
+                   + std::chrono::minutes(horaInicio_);
+
+    auto fin1 = inicio1 + std::chrono::minutes(duracion_);
+
+    auto inicio2 = std::chrono::sys_days(otra.fecha_)
+                   + std::chrono::minutes(otra.horaInicio_);
+
+    auto fin2 = inicio2 + std::chrono::minutes(otra.duracion_);
+
+    return inicio1 < fin2 && inicio2 < fin1;
+}

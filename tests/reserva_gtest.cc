@@ -218,3 +218,73 @@ TEST(ReservaHorario, HorarioConfigurable){
     EXPECT_TRUE(r1.CumpleHorario(480, 1200));
     EXPECT_FALSE(r1.CumpleHorario(540, 1080));
 }
+
+TEST(ReservaSolapamiento, HoraFinalizacion){
+    Reserva r1("R001", FechaPruebaReserva(), 600, 90);
+
+    EXPECT_EQ(r1.GetHoraFin(), 690);
+}
+
+TEST(ReservaSolapamiento, SolapamientoParcial){
+    Reserva r1("R001", FechaPruebaReserva(), 600, 120);
+    Reserva r2("R002", FechaPruebaReserva(), 660, 90);
+
+    EXPECT_TRUE(r1.SeSolapaCon(r2));
+    EXPECT_TRUE(r2.SeSolapaCon(r1));
+}
+
+TEST(ReservaSolapamiento, ReservasConsecutivas){
+    Reserva r1("R001", FechaPruebaReserva(), 600, 120);
+    Reserva r2("R002", FechaPruebaReserva(), 720, 90);
+
+    EXPECT_FALSE(r1.SeSolapaCon(r2));
+    EXPECT_FALSE(r2.SeSolapaCon(r1));
+}
+
+TEST(ReservaSolapamiento, ReservasSeparadas){
+    Reserva r1("R001", FechaPruebaReserva(), 600, 90);
+    Reserva r2("R002", FechaPruebaReserva(), 900, 90);
+
+    EXPECT_FALSE(r1.SeSolapaCon(r2));
+}
+
+TEST(ReservaSolapamiento, ReservaContenida){
+    Reserva r1("R001", FechaPruebaReserva(), 600, 180);
+    Reserva r2("R002", FechaPruebaReserva(), 660, 30);
+
+    EXPECT_TRUE(r1.SeSolapaCon(r2));
+    EXPECT_TRUE(r2.SeSolapaCon(r1));
+}
+
+TEST(ReservaSolapamiento, HorariosIdenticos){
+    Reserva r1("R001", FechaPruebaReserva(), 600, 90);
+    Reserva r2("R002", FechaPruebaReserva(), 600, 90);
+
+    EXPECT_TRUE(r1.SeSolapaCon(r2));
+}
+
+TEST(ReservaSolapamiento, FechasDiferentes){
+    auto fecha2 = std::chrono::year_month_day{
+        std::chrono::year(2027),
+        std::chrono::month(12),
+        std::chrono::day(10)
+    };
+
+    Reserva r1("R001", FechaPruebaReserva(), 600, 90);
+    Reserva r2("R002", fecha2, 600, 90);
+
+    EXPECT_FALSE(r1.SeSolapaCon(r2));
+}
+
+TEST(ReservaSolapamiento, CruceMedianoche){
+    auto fecha2 = std::chrono::year_month_day{
+        std::chrono::year(2027),
+        std::chrono::month(12),
+        std::chrono::day(10)
+    };
+
+    Reserva r1("R001", FechaPruebaReserva(), 1380, 120);
+    Reserva r2("R002", fecha2, 30, 60);
+
+    EXPECT_TRUE(r1.SeSolapaCon(r2));
+}

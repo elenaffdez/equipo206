@@ -32,6 +32,8 @@ public:
     void Cancelar();
     void Confirmar();
     bool CumpleHorario(int apertura, int cierre) const;
+    int GetHoraFin() const;
+    bool SeSolapaCon(const Reserva& otra) const;
 };
 
 #endif
