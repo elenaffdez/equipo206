@@ -93,3 +93,128 @@ TEST(ReservaConstructor, ValoresLimite){
     EXPECT_EQ(r2.GetHoraInicio(), 1439);
     EXPECT_EQ(r2.GetDuracion(), 1439);
 }
+
+static std::chrono::year_month_day FechaPruebaReserva(){
+    return std::chrono::year_month_day{
+        std::chrono::year(2027),
+        std::chrono::month(12),
+        std::chrono::day(9)
+    };
+}
+
+TEST(ReservaEstado, ConfirmarPendiente){
+    Reserva r1("R001", FechaPruebaReserva(), 600, 90);
+
+    r1.Confirmar();
+
+    EXPECT_EQ(r1.GetEstado(), EstadoReserva::Confirmada);
+}
+
+TEST(ReservaEstado, CancelarPendiente){
+    Reserva r1("R001", FechaPruebaReserva(), 600, 90);
+
+    r1.Cancelar();
+
+    EXPECT_EQ(r1.GetEstado(), EstadoReserva::Cancelada);
+}
+
+TEST(ReservaEstado, ConfirmarCancelada){
+    Reserva r1("R001", FechaPruebaReserva(), 600, 90);
+
+    r1.Cancelar();
+    r1.Confirmar();
+
+    EXPECT_EQ(r1.GetEstado(), EstadoReserva::Cancelada);
+}
+
+TEST(ReservaEstado, CancelarConfirmada){
+    Reserva r1("R001", FechaPruebaReserva(), 600, 90);
+
+    r1.Confirmar();
+    r1.Cancelar();
+
+    EXPECT_EQ(r1.GetEstado(), EstadoReserva::Cancelada);
+}
+
+TEST(ReservaEstado, CancelarDosVeces){
+    Reserva r1("R001", FechaPruebaReserva(), 600, 90);
+
+    r1.Cancelar();
+    r1.Cancelar();
+
+    EXPECT_EQ(r1.GetEstado(), EstadoReserva::Cancelada);
+}
+
+TEST(ReservaEstado, ConfirmarDosVeces){
+    Reserva r1("R001", FechaPruebaReserva(), 600, 90);
+
+    r1.Confirmar();
+    r1.Confirmar();
+
+    EXPECT_EQ(r1.GetEstado(), EstadoReserva::Confirmada);
+}
+
+TEST(ReservaHorario, AntesDeApertura){
+    Reserva r1("R001", FechaPruebaReserva(), 479, 1);
+
+    EXPECT_FALSE(r1.CumpleHorario(480, 1200));
+}
+
+TEST(ReservaHorario, InicioEnApertura){
+    Reserva r1("R001", FechaPruebaReserva(), 480, 1);
+
+    EXPECT_TRUE(r1.CumpleHorario(480, 1200));
+}
+
+TEST(ReservaHorario, HorarioValido){
+    Reserva r1("R001", FechaPruebaReserva(), 600, 90);
+
+    EXPECT_TRUE(r1.CumpleHorario(480, 1200));
+}
+
+TEST(ReservaHorario, FinalizacionEnCierre){
+    Reserva r1("R001", FechaPruebaReserva(), 1199, 1);
+
+    EXPECT_TRUE(r1.CumpleHorario(480, 1200));
+}
+
+TEST(ReservaHorario, FinalizacionPosteriorAlCierre){
+    Reserva r1("R001", FechaPruebaReserva(), 1199, 2);
+
+    EXPECT_FALSE(r1.CumpleHorario(480, 1200));
+}
+
+TEST(ReservaHorario, InicioEnCierre){
+    Reserva r1("R001", FechaPruebaReserva(), 1200, 1);
+
+    EXPECT_FALSE(r1.CumpleHorario(480, 1200));
+}
+
+TEST(ReservaHorario, ConfiguracionInvalida){
+    Reserva r1("R001", FechaPruebaReserva(), 600, 90);
+
+    EXPECT_THROW(r1.CumpleHorario(-1, 1200),
+                 std::invalid_argument);
+
+    EXPECT_THROW(r1.CumpleHorario(480, 1441),
+                 std::invalid_argument);
+
+    EXPECT_THROW(r1.CumpleHorario(1200, 480),
+                 std::invalid_argument);
+
+    EXPECT_THROW(r1.CumpleHorario(480, 480),
+                 std::invalid_argument);
+}
+
+TEST(ReservaHorario, CierreAMedianoche){
+    Reserva r1("R001", FechaPruebaReserva(), 1439, 1);
+
+    EXPECT_TRUE(r1.CumpleHorario(0, 1440));
+}
+
+TEST(ReservaHorario, HorarioConfigurable){
+    Reserva r1("R001", FechaPruebaReserva(), 510, 90);
+
+    EXPECT_TRUE(r1.CumpleHorario(480, 1200));
+    EXPECT_FALSE(r1.CumpleHorario(540, 1080));
+}

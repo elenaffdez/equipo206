@@ -68,10 +68,13 @@ void Reserva::Confirmar(){
 
 bool Reserva::CumpleHorario(int apertura, int cierre) const{
 
-    if(GetHoraInicio() < apertura || GetHoraInicio() >= cierre){
+    if(apertura < 0 || cierre > 1440 || apertura >= cierre){
+        throw std::invalid_argument("Configuracion de horario invalida.");
+    }
+
+    if(horaInicio_ < apertura || horaInicio_ >= cierre){
         return false;
     }
 
-    int tiempoDisponible = cierre - horaInicio_;
-    return duracion_ <= tiempoDisponible;
+    return duracion_ <= cierre - horaInicio_;
 }
