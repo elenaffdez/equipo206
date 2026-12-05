@@ -1,0 +1,23 @@
+SGC-107 / SGC-109 — incremento independiente (propuesta)
+Copiar únicamente los tres archivos nuevos a sus carpetas respectivas del repositorio.
+Añadir al final del CMakeLists.txt existente, después de las declaraciones de los targets:
+
+target_sources(sg_cict PRIVATE src/politicas_reserva.cc)
+target_sources(reserva_gtest PRIVATE
+    src/politicas_reserva.cc
+    tests/politicas_reserva_gtest.cc
+)
+
+Requiere Reserva::GetEstado(), Reserva::SeSolapaCon(const Reserva&) const,
+Reserva::Confirmar(), Reserva::Cancelar(), constructor existente C++20.
+Ejecutar cmake -S . -B build; cmake --build build; ./build/reserva_gtest
+Se añaden 15 pruebas (6 prioridad, 9 disponibilidad). No sustituye código de compañeros.
+
+Contrato: TienePrioridadUCO indica preferencia entre solicitudes pendientes incompatibles;
+false NO implica disponibilidad, cancelación ni aceptación de la otra solicitud.
+El llamador aporta el conflicto real de recursos, intervalo y separación aplicable.
+EvaluarDisponibilidad recibe disponibilidad real ya calculada y candidatos habilitados,
+cualificados y con turno compatible. Las ocupaciones deben ser solo las bloqueantes.
+Se elige el primer técnico apto y libre en el orden recibido (criterio provisional).
+No registra, confirma ni modifica reservas, ni persiste la asignación. La confirmación
+requiere todas las reglas de UC-03, comprobación y escritura atómicas al integrar.

@@ -28,3 +28,10 @@ target_link_libraries(reserva_gtest PRIVATE GTest::gtest_main)
 
 include(GoogleTest)
 gtest_discover_tests(reserva_gtest)
+
+target_sources(sg_cict PRIVATE src/politicas_reserva.cc)
+
+target_sources(reserva_gtest PRIVATE
+    src/politicas_reserva.cc
+    tests/politicas_reserva_gtest.cc
+)
